@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Students</title>
+</head>
+<body>
+
+    <h1>Registered Students</h1>
+
+    <a href="/">
+        <button>Back Home</button>
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Admission Number</th>
+            <th>Course</th>
+            <th>Profile</th>
+        </tr>
+
+        {% for student in students %}
+
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+
+            <td>
+                <a href="/student/{{ student[0] }}">
+                    View Profile
+                </a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
